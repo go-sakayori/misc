@@ -15,6 +15,10 @@
   review, present the findings first (in any language, e.g. the English draft
   itself), and post only after the user approves. Approval of one post doesn't
   carry over to the next review.
+- In code reviews, post findings as inline comments on the lines they concern
+  whenever possible, so each can be answered and resolved on its own. Keep the
+  review body for what has no single line: the scope read, tests run, the
+  overall verdict, and findings that span files or concern deleted files.
 - Always self-review the diff before creating a PR. Read the full diff against
   the base branch, check for unintended changes (unrelated files, lock churn,
   debug leftovers), confirm that docs/comments that reference the changed

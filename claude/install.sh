@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Link this repository's Claude Code config (CLAUDE.md, skills, hooks) into
-# ~/.claude, register the hooks in settings.json, and install the
-# dependencies of the skills. Safe to run again: existing links are left as is,
-# and existing files are moved to <name>.bak.<timestamp> before being replaced.
+# Link this repository's Claude Code config (CLAUDE.md and the files it
+# imports, skills, hooks) into ~/.claude, register the hooks in settings.json,
+# and install the dependencies of the skills. Safe to run again: existing links
+# are left as is, and existing files are moved to <name>.bak.<timestamp> first.
 #
 # Usage: install.sh [--no-deps]
 #   --no-deps  only create the links; skip pip, apt and rclone checks
@@ -39,6 +39,8 @@ link() {
 echo "== Links"
 mkdir -p "$CLAUDE_DIR/skills"
 link "$REPO_DIR/CLAUDE.md" "$CLAUDE_DIR/CLAUDE.md"
+# Imported from CLAUDE.md as @~/.claude/code-review.md
+link "$REPO_DIR/code-review.md" "$CLAUDE_DIR/code-review.md"
 for skill in "$REPO_DIR"/skills/*/; do
   skill="${skill%/}"
   link "$skill" "$CLAUDE_DIR/skills/$(basename "$skill")"

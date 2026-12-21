@@ -19,6 +19,10 @@
   whenever possible, so each can be answered and resolved on its own. Keep the
   review body for what has no single line: the scope read, tests run, the
   overall verdict, and findings that span files or concern deleted files.
+- On a re-review, resolve your own review threads whose fix you verified against
+  the code or a test. This is part of the re-review and needs no separate
+  approval. Leave open the threads whose fix is not confirmed, and new nits.
+  Report which threads were resolved.
 - Always self-review the diff before creating a PR. Read the full diff against
   the base branch, check for unintended changes (unrelated files, lock churn,
   debug leftovers), confirm that docs/comments that reference the changed

@@ -27,5 +27,14 @@
   the base branch, check for unintended changes (unrelated files, lock churn,
   debug leftovers), confirm that docs/comments that reference the changed
   behavior are still accurate, and fix any issues before opening the PR.
+- You may launch one subagent per PR, both for opening PRs and for reviewing
+  them, without asking first. With several PRs, give each its own subagent and
+  run them in parallel.
+  - When opening PRs, run each subagent in its own git worktree so that branches
+    don't collide.
+  - When reviewing, the subagent returns its findings and posts nothing; the
+    main session presents them and posts after the user approves.
+  - The falsifier subagent in the code review rules is separate and doesn't
+    count toward this limit.
 
 @~/.claude/code-review.md

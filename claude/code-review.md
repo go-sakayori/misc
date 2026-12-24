@@ -65,10 +65,11 @@ presenting findings:
    either.
 2. **Check what a suggested fix breaks.** Before proposing a fix, trace at least
    its main side effect, e.g. which data or callers the new behavior affects.
-3. **Use a subagent as a falsifier, not as a second reviewer.** For non-trivial
-   reviews, give a subagent each finding (claim plus evidence) and ask it to
-   find reasons the claim does not hold. Resolve any disagreement by checking
-   the code or running it yourself, not by letting the agents debate.
+3. **Use a subagent as a falsifier, not as a second reviewer.** In every PR
+   review that has findings, before presenting them, give a subagent each
+   finding (claim plus evidence) and ask it to find reasons the claim does not
+   hold. Resolve any disagreement by checking the code or running it yourself,
+   not by letting the agents debate.
 4. **State the scope in every review report**: how many of the PR's changed
    files you read in full (e.g. "19/19"), which tests ran and which were
    skipped, and what you could not verify. A "no findings" conclusion counts as
